@@ -1,0 +1,1160 @@
+/* Base reset */
+body,
+div,
+dl,
+dt,
+dd,
+ul,
+ol,
+li,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+pre,
+form,
+fieldset,
+input,
+textarea,
+p,
+blockquote,
+th,
+td {
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+table {
+  border-spacing: 0;
+}
+
+fieldset,
+img {
+  border: 0;
+}
+
+address,
+caption,
+cite,
+code,
+dfn,
+em,
+strong,
+th,
+var {
+  font-weight: normal;
+  font-style: normal;
+}
+
+strong {
+  font-weight: bold;
+}
+
+ol,
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+caption,
+th {
+  text-align: left;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: normal;
+  font-size: 100%;
+  margin: 0;
+  padding: 0;
+  color: #444;
+}
+
+q:before,
+q:after {
+  content: "";
+}
+
+abbr,
+acronym {
+  border: 0;
+}
+
+/*
+ * Vertical scroll + scroll-snap live on .fullpage-root (overflow-y: auto).
+ * Snap on html/body is unreliable; a dedicated scrollport + CSS scroll-snap avoids JS scroll fights.
+ */
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Josefin Sans", sans-serif;
+  color: #333;
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#root > #fb-root {
+  flex: none;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Fixed chrome: take no flex space so #fullpage fills the viewport */
+#root > #header {
+  flex: none;
+  height: 0;
+  overflow: visible;
+}
+
+/*
+ * Original design: hero + skyline are full-bleed; only body copy uses side inset.
+ * Global body margin was shrinking the hero (second screenshot vs first).
+ */
+@media screen and (min-width: 981px) {
+  .fullpage-root > .section:not(.section-hero) {
+    padding-left: 10%;
+    padding-right: 10%;
+    box-sizing: border-box;
+  }
+}
+
+/* Mobile: horizontal inset on sections only — hero image stays full width; quote row uses its own padding. */
+@media screen and (max-width: 980px) {
+  .fullpage-root > .section:not(.section-hero) {
+    padding-left: 10%;
+    padding-right: 10%;
+    box-sizing: border-box;
+  }
+}
+
+/* Sole vertical scroll container — native snap (no JS scrollTo loops) */
+.fullpage-root {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* No scroll-padding: it leaves empty band above snapped sections. Clear the fixed bar with section padding-top instead. */
+  scroll-padding-top: 0;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: y mandatory;
+}
+
+.section {
+  text-align: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+/* Space under fixed nav lives inside the section so snap / menu scroll align the true section top */
+.section:not(.section-hero) {
+  padding-top: 62px;
+}
+
+.section-about {
+  background-image: linear-gradient(135deg, rgba(188, 255, 255, 0.1), rgba(255, 255, 122, 0.1), rgba(255, 122, 188, 0.1));
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-history {
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: 0;
+}
+
+.section-signup {
+  background-image: linear-gradient(135deg, rgba(188, 255, 255, 0.3), rgba(255, 255, 122, 0.2), rgba(255, 122, 188, 0.2));
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-signup h1 {
+  color: #000;
+}
+
+.section-support {
+  background-image: var(--public-skyline), linear-gradient(white, white);
+  background-size: 100%, cover;
+  background-repeat: no-repeat, no-repeat;
+  background-position: bottom;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+h1 {
+  font-size: 2em;
+  margin-bottom: 50px;
+}
+
+h2 {
+  font-size: 2em;
+  margin-bottom: 50px;
+}
+
+p {
+  font-size: 2em;
+}
+
+.intro {
+  width: 90%;
+}
+
+.intro p {
+  width: 60%;
+  margin: 0 auto;
+  font-size: 1.3em;
+  font-family: "Goudy Bookletter 1911", "Mate", serif;
+  text-align: left;
+}
+
+/* History gallery only (class used on SectionHistory slides) */
+.section-history .imgslider {
+  width: min(92%, 1080px);
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Same width / left edge as the image (overrides .intro p 60% + center) */
+.section-history .intro p.captions {
+  width: min(92%, 1080px);
+  max-width: 100%;
+  margin: 5px auto 0;
+  text-align: left;
+}
+
+/* History: clickable carousel (arrows + dots), not a scrollable strip */
+.history-scroller {
+  width: 100%;
+  max-width: 100%;
+  padding: 72px 0 40px;
+  box-sizing: border-box;
+}
+
+.history-carousel {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  gap: 0;
+  /* Equal gutters so arrows sit the same distance from the viewport edges */
+  column-gap: 8px;
+}
+
+.history-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.history-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.38s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-track {
+    transition: none;
+  }
+}
+
+.history-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.history-nav {
+  flex: 0 0 52px;
+  z-index: 2;
+  align-self: center;
+  width: 52px;
+  min-width: 52px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #c5c5c5;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.history-nav:hover {
+  color: #888;
+}
+
+.history-nav:focus-visible {
+  outline: 2px solid #c30000;
+  outline-offset: 2px;
+}
+
+.history-nav span {
+  display: block;
+  margin-top: -0.15em;
+  font-weight: 300;
+}
+
+.history-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 0 48px;
+}
+
+.history-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #d8d8d8;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.history-dot:hover {
+  background: #b0b0b0;
+}
+
+.history-dot-active {
+  background: #c30000;
+  transform: scale(1.15);
+}
+
+.history-dot:focus-visible {
+  outline: 2px solid #c30000;
+  outline-offset: 2px;
+}
+
+.mplogo {
+  display: flex;
+  height: 58px;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: center;
+  max-width: min(720px, 62vw);
+  padding: 0;
+  pointer-events: none;
+  flex: 0 0 auto;
+}
+
+.mplogo a {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.mplogo img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 52px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.menu li {
+  display: inline-block;
+  margin: 15px 20px 0 0;
+  color: #000;
+}
+
+.menu li:last-child {
+  margin-right: 5%;
+  color: #000;
+}
+
+.menu li:hover {
+  text-decoration: none;
+}
+
+.menu li a {
+  text-decoration: none;
+  color: #000;
+  padding: 10px;
+  display: block;
+  /* Reserved underline space so hover/active don’t change bar height */
+  border-bottom: 2px solid transparent;
+  box-sizing: border-box;
+}
+
+.menu li:hover a {
+  border-bottom-color: #333;
+}
+
+.menu li.active a {
+  border-bottom-color: #c30000;
+}
+
+.menu li.active:hover a {
+  border-bottom-color: #c30000;
+}
+
+.menu {
+  /* Full-width semi-transparent strip — hero stays visible through it (no blur) */
+  background: rgba(255, 255, 255, 0.38);
+  position: fixed;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  padding: 6px 12px 8px;
+  left: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 44px;
+}
+
+.menu ul {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: right;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media screen and (min-width: 981px) {
+  /*
+   * Mirror the old right inset (12px padding + 5% on last link) on both sides:
+   * logo lines up with SUPPORT’s distance from the edge.
+   */
+  .menu {
+    padding: 6px calc(12px + 5%) 8px;
+    box-sizing: border-box;
+  }
+
+  .menu li:last-child {
+    margin-right: 0;
+  }
+}
+
+.toggle-nav {
+  display: none;
+  color: #4a4a4a;
+  text-align: center;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.roundedImg {
+  width: 60%;
+  border-radius: 90%;
+}
+
+.roundedImgOle {
+  width: 60%;
+  border-radius: 90%;
+}
+
+/* One first screen: skyline + quote row (portraits + text). Flex column fills viewport on desktop. */
+.section-hero {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  position: relative;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 981px) {
+  .section-hero {
+    min-height: 100vh;
+  }
+
+  .section-hero .topPart {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
+.topPart {
+  flex: 1 1 auto;
+  min-height: min(62vh, 720px);
+  width: 100%;
+  background-color: #4a5568;
+  background-image: linear-gradient(
+      90deg,
+      rgba(212, 175, 120, 0.42) 0%,
+      rgba(255, 255, 255, 0.12) 42%,
+      rgba(220, 140, 175, 0.38) 100%
+    ),
+    var(--public-bg5);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+}
+
+.bottomPart {
+  display: flex;
+  flex-direction: row;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 28px 16px 36px;
+  background: white;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+div.bottomLeft {
+  flex: 0 0 25%;
+  width: 25%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+div.bottomRight {
+  flex: 0 0 25%;
+  width: 25%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+div.bottomCenter {
+  flex: 1 1 50%;
+  width: 50%;
+  box-sizing: border-box;
+  padding: 0 12px;
+  font-size: clamp(1.25rem, 2.8vw, 2.5em);
+  line-height: 1.35em;
+}
+
+div.bodyText {
+  margin: 0 auto;
+  font-size: 1.3em;
+  font-family: "Mate", serif;
+  text-align: left;
+  line-height: 1.5em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bodyText a {
+  color: #333;
+  text-decoration: none;
+  border-bottom: 1px solid #333;
+}
+
+.bodyText a:hover {
+  color: black;
+  text-decoration: none;
+  border-bottom: 2px solid #c30000;
+}
+
+.signupform {
+  margin: 0 auto;
+  width: 40%;
+  background: white;
+  padding: 30px;
+  box-shadow: 1px 1px 10px #bfbfbf;
+}
+
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  font-size: 1em;
+}
+
+button {
+  background-color: #a9aaa9;
+  color: white;
+  padding: 12px 20px;
+  margin: 20px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1em;
+}
+
+#links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#links li {
+  display: block;
+  margin: 0;
+}
+
+#links img {
+  width: auto;
+  height: auto;
+  max-width: 5rem;
+  max-height: 5rem;
+  object-fit: contain;
+  display: block;
+}
+
+p.captions {
+  margin-top: 5px;
+  font-size: 1.1em;
+  line-height: 1.2em;
+  font-family: "Mate", serif;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 30px;
+  z-index: 1;
+  padding: 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.footer a:link {
+  color: #333;
+}
+
+.donationsbox {
+  margin: 0 auto;
+  width: 35%;
+  background: white;
+  padding: 30px;
+  box-shadow: 1px 1px 10px #bfbfbf;
+  text-align: center;
+  color: red;
+}
+
+p.dontilda {
+  text-align: center;
+  font-size: 2em;
+  line-height: 1em;
+}
+
+.donationtext {
+  padding: 10px;
+  font-size: 1.8em;
+  color: black;
+  line-height: 1em;
+}
+
+.donationtext a {
+  color: red;
+  text-decoration: none;
+}
+
+.donationtext a:hover {
+  color: black;
+  text-decoration: none;
+  border-bottom: 2px solid #c30000;
+}
+
+div.cancel a {
+  font-size: 0.5em;
+  color: grey;
+  text-decoration: none;
+}
+
+div.fbbutton {
+  padding-top: 30px;
+  padding-right: 10px;
+}
+
+/*
+ * Mobile — legacy styles.css @media (max-width: 980px).
+ * No horizontal body margin: it inset the scroll root and body overflow-x:hidden clipped full-bleed hero.
+ * Inset = padding on .menu / non-hero sections / hero .bottomPart instead.
+ */
+@media screen and (max-width: 980px) {
+  body {
+    margin: 0;
+  }
+
+  .donationsbox {
+    margin: 0 auto;
+    width: 80%;
+    background: white;
+    padding: 30px;
+    box-shadow: 1px 1px 10px #bfbfbf;
+    text-align: center;
+    color: red;
+  }
+
+  .donationtext {
+    padding: 10px;
+    font-size: clamp(1.4rem, 5.5vw, 2.8em);
+    color: black;
+    line-height: 1em;
+  }
+
+  .menu {
+    padding: 4px 10% 6px;
+    box-sizing: border-box;
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+
+  /* Open: one full-width tinted bar (logo row + links); inset logo + burger only */
+  .menu:has(ul.menu-open) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .menu:has(ul.menu-open) .mplogo {
+    padding-left: 10%;
+  }
+
+  .menu:has(ul.menu-open) .toggle-nav {
+    padding-right: 10%;
+  }
+
+  /* Nav list hidden until hamburger opens */
+  .menu ul {
+    display: none;
+    order: 3;
+    flex: none;
+    flex-basis: 100%;
+    width: 100%;
+    top: 0%;
+    font-size: clamp(0.88rem, 3.4vw, 1.05rem);
+    text-align: center;
+    line-height: 1.25;
+    justify-content: center;
+  }
+
+  .menu ul.menu-open {
+    display: block;
+    /* Same wash as .menu — no second layer (avoids “strip” + logo row looking bare) */
+    background: transparent;
+    width: 100%;
+    max-width: none;
+    margin: 4px 0 0;
+    padding-top: 4px;
+    padding-bottom: 12px;
+    padding-left: max(10%, env(safe-area-inset-left, 0px));
+    padding-right: max(10%, env(safe-area-inset-right, 0px));
+    box-sizing: border-box;
+  }
+
+  .menu li {
+    display: block;
+    margin: 3px 0 0 0;
+  }
+
+  .menu ul.menu-open li:first-child {
+    margin-top: 0;
+  }
+
+  .menu li.active a {
+    color: #c30000;
+    border-bottom: 0;
+  }
+
+  .menu li a {
+    display: block;
+    border-bottom: none;
+  }
+
+  .menu li:hover a {
+    border-bottom: none;
+  }
+
+  .menu ul.menu-open li a {
+    padding: 5px 10px;
+  }
+
+  .toggle-nav {
+    order: 2;
+    margin-left: auto;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .toggle-nav:hover,
+  .toggle-nav.open {
+    text-decoration: none;
+    color: #4a4a4a;
+  }
+
+  .menu li:hover {
+    text-decoration: none;
+    border-bottom: 0 solid #333;
+  }
+
+  /* Closed: inset from .menu padding. Open: .menu:has(ul.menu-open) adds .mplogo / .toggle-nav padding */
+  .mplogo {
+    order: 1;
+    height: 40px;
+    width: auto;
+    max-width: min(280px, calc(100vw - 20vw - 52px));
+    padding-left: 0;
+    pointer-events: none;
+  }
+
+  .mplogo img {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    max-height: 34px;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  /* First screen = skyline + quote row together; image full width, copy inset */
+  .section-hero {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .section-hero .topPart {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .section-hero .bottomPart {
+    padding-left: 10%;
+    padding-right: 10%;
+    box-sizing: border-box;
+  }
+
+  /* Each main block = one viewport (fullPage-style); snap between sections */
+  .section {
+    min-height: 100vh;
+    min-height: 100dvh;
+    min-height: 100svh;
+    box-sizing: border-box;
+  }
+
+  .section-about,
+  .section-history {
+    align-items: center;
+    justify-content: center;
+    padding-top: 48px;
+    padding-bottom: 24px;
+    box-sizing: border-box;
+  }
+
+  .section-history {
+    flex-direction: column;
+  }
+
+  .section-signup {
+    align-items: center;
+    justify-content: center;
+    padding-top: 52px;
+    padding-bottom: 24px;
+    box-sizing: border-box;
+  }
+
+  .section-signup .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .section-support {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding-top: 48px;
+    padding-bottom: 0;
+    box-sizing: border-box;
+  }
+
+  .section-support .intro {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .bottomPart {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+    padding: 12px 0 20px;
+  }
+
+  div.bottomLeft {
+    padding: 20px 0;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .bottomLeft img {
+    width: min(42vw, 200px);
+    max-width: 100%;
+  }
+
+  div.bottomRight {
+    width: 100%;
+    padding: 20px 0;
+    flex: 0 0 auto;
+  }
+
+  .bottomRight img {
+    width: min(42vw, 200px);
+    max-width: 100%;
+  }
+
+  div.bottomCenter {
+    font-family: "Josefin Sans", sans-serif;
+    font-size: clamp(1.15rem, 4.2vw, 1.65rem);
+    line-height: 1.35em;
+    width: 100%;
+    max-width: 22rem;
+    margin-left: auto;
+    margin-right: auto;
+    flex: 0 0 auto;
+    padding: 8px 12px;
+  }
+
+  .signupform {
+    width: 80%;
+  }
+
+  input[type="text"],
+  input[type="email"] {
+    font-size: max(16px, 1.1rem);
+  }
+
+  button {
+    font-size: max(16px, 1.1rem);
+  }
+
+  #links {
+    gap: 0.75rem 1rem;
+    margin-top: 16px;
+  }
+
+  #links img {
+    max-width: min(3.75rem, 22vw);
+    max-height: min(3.75rem, 22vw);
+  }
+
+  h2 {
+    display: none;
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 7vw, 3em);
+  }
+
+  .intro {
+    width: 96%;
+  }
+
+  div.bodyText {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(1.05rem, 3.9vw, 1.9em);
+    line-height: 1.35em;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  .section-history .imgslider {
+    width: 100%;
+  }
+
+  .section-history .intro p.captions {
+    width: 100%;
+    margin: 5px 0 0;
+  }
+
+  .intro p {
+    width: 100%;
+  }
+
+  p.captions {
+    font-size: clamp(1rem, 3.6vw, 1.8em);
+    line-height: 1.5em;
+  }
+
+  /* History carousel: full-width slide, arrows overlay (legacy had edge chevrons) */
+  .history-scroller {
+    padding: 52px 0 28px;
+    width: 100%;
+  }
+
+  .history-carousel {
+    position: relative;
+    display: block;
+  }
+
+  .history-viewport {
+    width: 100%;
+    margin: 0;
+  }
+
+  .history-nav {
+    position: absolute;
+    top: 28%;
+    z-index: 3;
+    width: 44px;
+    min-width: 44px;
+    flex: none;
+    margin: 0;
+    font-size: 3rem;
+    line-height: 1;
+    color: #b8b8b8;
+  }
+
+  .history-nav-prev {
+    left: max(4px, env(safe-area-inset-left, 0px));
+    justify-content: center;
+  }
+
+  .history-nav-next {
+    right: max(4px, env(safe-area-inset-right, 0px));
+    justify-content: center;
+  }
+
+  .history-dots {
+    gap: 8px;
+    padding: 0 12px;
+    margin-top: 16px;
+  }
+
+  .history-dot {
+    width: 8px;
+    height: 8px;
+    opacity: 0.85;
+  }
+
+  .history-dot-active {
+    width: 11px;
+    height: 11px;
+    opacity: 1;
+    transform: scale(1.2);
+    box-shadow: 0 0 0 1px rgba(195, 0, 0, 0.35);
+  }
+
+  .section-history .intro {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .footer {
+    font-size: 0.8rem;
+    padding: 0 4px;
+  }
+
+  /* Support: address on skyline — no bar behind copy */
+  .section-support .footer {
+    display: block;
+    background: transparent;
+    color: #333;
+    margin-top: auto;
+    flex-shrink: 0;
+    position: relative;
+    bottom: auto;
+    padding: 10px 12px max(12px, env(safe-area-inset-bottom, 0px));
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .section-support .footer a:link,
+  .section-support .footer a:visited {
+    color: #333;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* History: fill the section “screen”, carousel centered vertically */
+  .section-history .history-scroller {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    padding-top: 40px;
+    padding-bottom: 20px;
+  }
+}
