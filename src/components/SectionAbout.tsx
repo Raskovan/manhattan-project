@@ -1,6 +1,6 @@
 export function SectionAbout() {
   return (
-    <section className="section section-about" id="secondPage" data-nav-anchor="secondPage">
+    <section className="section section-about" id="secondPage">
       <div className="intro">
         <div className="bodyText">
           The methods of Diamond Way Buddhism work with the raw energy of human potential. They provide an unique opportunity to

@@ -2,7 +2,7 @@ import { publicAsset } from "../publicAsset";
 
 export function SectionHero() {
   return (
-    <section className="section section-hero" id="firstPage" data-nav-anchor="firstPage">
+    <section className="section section-hero" id="firstPage">
       <div className="topPart" aria-hidden="true" />
       <div className="bottomPart">
         <div className="bottomLeft">

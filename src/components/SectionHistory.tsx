@@ -95,7 +95,7 @@ export function SectionHistory() {
   }, [goPrev, goNext]);
 
   return (
-    <section className="section section-history" id="3rdPage" data-nav-anchor="3rdPage">
+    <section className="section section-history" id="3rdPage">
       <div
         className="history-scroller"
         role="region"

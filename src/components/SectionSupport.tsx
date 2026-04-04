@@ -2,7 +2,7 @@ export function SectionSupport() {
   const year = new Date().getFullYear();
 
   return (
-    <section className="section section-support" id="lastPage" data-nav-anchor="lastPage">
+    <section className="section section-support" id="lastPage">
       <div className="intro">
         <h1>SUPPORT</h1>
         <div className="donationsbox">

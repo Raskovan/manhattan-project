@@ -8,8 +8,6 @@ import { SectionSupport } from "./components/SectionSupport";
 import type { NavAnchor } from "./data/nav";
 import { cleanUrlPath, mergeHistoryMp, readLegacyHash, type MpHistoryState } from "./historyState";
 
-const SECTION_ANCHORS: NavAnchor[] = ["firstPage", "secondPage", "3rdPage", "4thPage", "lastPage"];
-
 const OBSERVED_SECTION_IDS: { id: string; anchor: NavAnchor }[] = [
   { id: "firstPage", anchor: "firstPage" },
   { id: "secondPage", anchor: "secondPage" },
@@ -18,12 +16,13 @@ const OBSERVED_SECTION_IDS: { id: string; anchor: NavAnchor }[] = [
   { id: "lastPage", anchor: "lastPage" },
 ];
 
+const SECTION_ANCHORS: NavAnchor[] = OBSERVED_SECTION_IDS.map((o) => o.anchor);
+
 function scrollToAnchor(anchor: NavAnchor) {
   const root = document.getElementById("fullpage");
   const el = document.getElementById(anchor);
   if (!root || !el) return;
 
-  /* Align section top to scrollport top (scrollIntoView + scroll-padding left a gap above) */
   const top =
     root.scrollTop + (el.getBoundingClientRect().top - root.getBoundingClientRect().top);
   root.scrollTo({ top, behavior: "smooth" });

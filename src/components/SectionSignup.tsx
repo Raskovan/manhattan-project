@@ -38,7 +38,7 @@ function FacebookLike() {
 
 export function SectionSignup() {
   return (
-    <section className="section section-signup" id="4thPage" data-nav-anchor="4thPage">
+    <section className="section section-signup" id="4thPage">
       <div className="intro">
         <h1>
           SIGN UP FOR OUR NEWSLETTER <br />
