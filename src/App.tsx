@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import { suppressFullpageSnap, useFullpageSnap } from "./hooks/useFullpageSnap";
 import { Header } from "./components/Header";
 import { SectionAbout } from "./components/SectionAbout";
 import { SectionHero } from "./components/SectionHero";
@@ -19,13 +18,17 @@ const OBSERVED_SECTION_IDS: { id: string; anchor: NavAnchor }[] = [
 ];
 
 function scrollToAnchor(anchor: NavAnchor) {
-  suppressFullpageSnap(750);
+  const root = document.getElementById("fullpage");
   const el = document.getElementById(anchor);
-  el?.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
+  if (!root || !el) return;
+
+  /* Align section top to scrollport top (scrollIntoView + scroll-padding left a gap above) */
+  const top =
+    root.scrollTop + (el.getBoundingClientRect().top - root.getBoundingClientRect().top);
+  root.scrollTo({ top, behavior: "smooth" });
 }
 
 export default function App() {
-  useFullpageSnap();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeAnchor, setActiveAnchor] = useState<NavAnchor>("firstPage");
 

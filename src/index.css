@@ -92,8 +92,8 @@ acronym {
 }
 
 /*
- * Scroll + scroll-snap live on .fullpage-root (overflow-y: auto).
- * Snap on html/body is unreliable; a real scroll container makes mandatory snap work.
+ * Vertical scroll + scroll-snap live on .fullpage-root (overflow-y: auto).
+ * Snap on html/body is unreliable; a dedicated scrollport + CSS scroll-snap avoids JS scroll fights.
  */
 html {
   height: 100%;
@@ -150,22 +150,30 @@ body {
   }
 }
 
-/* Sole vertical scroll container — snap is JS (useFullpageSnap); CSS snap was unreliable here */
+/* Sole vertical scroll container — native snap (no JS scrollTo loops) */
 .fullpage-root {
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  scroll-padding-top: 52px;
-  scroll-behavior: smooth;
+  /* No scroll-padding: it leaves empty band above snapped sections. Clear the fixed bar with section padding-top instead. */
+  scroll-padding-top: 0;
   -webkit-overflow-scrolling: touch;
+  scroll-snap-type: y mandatory;
 }
 
 .section {
   text-align: center;
   min-height: 100vh;
   box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+/* Space under fixed nav lives inside the section so snap / menu scroll align the true section top */
+.section:not(.section-hero) {
+  padding-top: 52px;
 }
 
 .section-about {
@@ -182,7 +190,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: 0;
 }
 
 .section-signup {
