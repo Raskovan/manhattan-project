@@ -1,4 +1,6 @@
 export function SectionSupport() {
+  const year = new Date().getFullYear();
+
   return (
     <section className="section section-support" id="lastPage" data-nav-anchor="lastPage">
       <div className="intro">
@@ -15,7 +17,7 @@ export function SectionSupport() {
       </div>
 
       <span className="footer">
-        Diamond Way Buddhism, New York, 2017 |{" "}
+        Diamond Way Buddhism, New York, {year} |{" "}
         <a href="mailto:manhattanproject@diamondway.org?subject=Manhattan-Project">manhattanproject@diamondway.org</a>
       </span>
     </section>

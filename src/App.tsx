@@ -6,6 +6,7 @@ import { HISTORY_NAV_EVENT, SectionHistory } from "./components/SectionHistory";
 import { SectionSignup } from "./components/SectionSignup";
 import { SectionSupport } from "./components/SectionSupport";
 import type { NavAnchor } from "./data/nav";
+import { cleanUrlPath, mergeHistoryMp, readLegacyHash, type MpHistoryState } from "./historyState";
 
 const SECTION_ANCHORS: NavAnchor[] = ["firstPage", "secondPage", "3rdPage", "4thPage", "lastPage"];
 
@@ -34,24 +35,30 @@ export default function App() {
 
   const onNavigate = useCallback((anchor: NavAnchor) => {
     scrollToAnchor(anchor);
-    window.history.pushState(null, "", `#${anchor}`);
+    window.history.pushState({ mp: { anchor } }, "", cleanUrlPath());
     window.dispatchEvent(new CustomEvent(HISTORY_NAV_EVENT, { detail: { anchor } }));
   }, []);
 
   useEffect(() => {
-    const raw = window.location.hash.replace(/^#/, "");
-    const main = raw.split("/")[0] as NavAnchor;
-    if (main && SECTION_ANCHORS.includes(main)) {
-      requestAnimationFrame(() => scrollToAnchor(main));
+    const legacy = readLegacyHash();
+    if (legacy && SECTION_ANCHORS.includes(legacy.anchor)) {
+      requestAnimationFrame(() => scrollToAnchor(legacy.anchor));
+      window.history.replaceState(
+        mergeHistoryMp({
+          anchor: legacy.anchor,
+          ...(legacy.historySlide ? { historySlide: legacy.historySlide } : {}),
+        }),
+        "",
+        cleanUrlPath()
+      );
     }
   }, []);
 
   useEffect(() => {
-    const onPopState = () => {
-      const raw = window.location.hash.replace(/^#/, "");
-      const main = raw.split("/")[0] as NavAnchor;
-      if (main && SECTION_ANCHORS.includes(main)) {
-        scrollToAnchor(main);
+    const onPopState = (e: PopStateEvent) => {
+      const anchor = (e.state as MpHistoryState | null)?.mp?.anchor;
+      if (anchor && SECTION_ANCHORS.includes(anchor)) {
+        scrollToAnchor(anchor);
       }
     };
     window.addEventListener("popstate", onPopState);

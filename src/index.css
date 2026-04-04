@@ -173,7 +173,7 @@ body {
 
 /* Space under fixed nav lives inside the section so snap / menu scroll align the true section top */
 .section:not(.section-hero) {
-  padding-top: 52px;
+  padding-top: 62px;
 }
 
 .section-about {
@@ -209,7 +209,7 @@ body {
 }
 
 .section-support {
-  background-image: url(/imgs/skyline.svg), linear-gradient(white, white);
+  background-image: var(--public-skyline), linear-gradient(white, white);
   background-size: 100%, cover;
   background-repeat: no-repeat, no-repeat;
   background-position: bottom;
@@ -245,8 +245,22 @@ p {
   text-align: left;
 }
 
-.imgslider {
-  width: 60%;
+/* History gallery only (class used on SectionHistory slides) */
+.section-history .imgslider {
+  width: min(92%, 1080px);
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Same width / left edge as the image (overrides .intro p 60% + center) */
+.section-history .intro p.captions {
+  width: min(92%, 1080px);
+  max-width: 100%;
+  margin: 5px auto 0;
+  text-align: left;
 }
 
 /* History: clickable carousel (arrows + dots), not a scrollable strip */
@@ -263,6 +277,8 @@ p {
   align-items: stretch;
   width: 100%;
   gap: 0;
+  /* Equal gutters so arrows sit the same distance from the viewport edges */
+  column-gap: 8px;
 }
 
 .history-viewport {
@@ -294,11 +310,12 @@ p {
 }
 
 .history-nav {
-  flex: 0 0 auto;
+  flex: 0 0 52px;
   z-index: 2;
   align-self: center;
-  width: clamp(36px, 5vw, 52px);
-  margin: 0 4px;
+  width: 52px;
+  min-width: 52px;
+  margin: 0;
   padding: 0;
   border: none;
   background: transparent;
@@ -307,6 +324,10 @@ p {
   line-height: 1;
   cursor: pointer;
   transition: color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
 }
 
 .history-nav:hover {
@@ -361,12 +382,12 @@ p {
 
 .mplogo {
   display: flex;
-  height: 44px;
+  height: 58px;
   position: relative;
   z-index: 1;
   align-items: center;
   justify-content: center;
-  max-width: min(560px, 52vw);
+  max-width: min(720px, 62vw);
   padding: 0;
   pointer-events: none;
   flex: 0 0 auto;
@@ -383,7 +404,7 @@ p {
   width: 100%;
   max-width: 100%;
   height: auto;
-  max-height: 36px;
+  max-height: 52px;
   object-fit: contain;
   object-position: left center;
 }
@@ -401,7 +422,6 @@ p {
 
 .menu li:hover {
   text-decoration: none;
-  border-bottom: 1px solid #333;
 }
 
 .menu li a {
@@ -409,14 +429,21 @@ p {
   color: #000;
   padding: 10px;
   display: block;
+  /* Reserved underline space so hover/active don’t change bar height */
+  border-bottom: 2px solid transparent;
+  box-sizing: border-box;
+}
+
+.menu li:hover a {
+  border-bottom-color: #333;
 }
 
 .menu li.active a {
-  border-bottom: 2px solid #c30000;
+  border-bottom-color: #c30000;
 }
 
-.menu li.active:hover {
-  border-bottom: 0;
+.menu li.active:hover a {
+  border-bottom-color: #c30000;
 }
 
 .menu {
@@ -445,6 +472,21 @@ p {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@media screen and (min-width: 981px) {
+  /*
+   * Mirror the old right inset (12px padding + 5% on last link) on both sides:
+   * logo lines up with SUPPORT’s distance from the edge.
+   */
+  .menu {
+    padding: 6px calc(12px + 5%) 8px;
+    box-sizing: border-box;
+  }
+
+  .menu li:last-child {
+    margin-right: 0;
+  }
 }
 
 .toggle-nav {
@@ -498,7 +540,7 @@ p {
       rgba(255, 255, 255, 0.12) 42%,
       rgba(220, 140, 175, 0.38) 100%
     ),
-    url(/imgs/bg5.jpg);
+    var(--public-bg5);
   background-repeat: no-repeat;
   background-position: center top;
   background-size: cover;
@@ -779,6 +821,11 @@ div.fbbutton {
 
   .menu li a {
     display: block;
+    border-bottom: none;
+  }
+
+  .menu li:hover a {
+    border-bottom: none;
   }
 
   .menu ul.menu-open li a {
@@ -992,8 +1039,13 @@ div.fbbutton {
     -webkit-hyphens: auto;
   }
 
-  .imgslider {
+  .section-history .imgslider {
     width: 100%;
+  }
+
+  .section-history .intro p.captions {
+    width: 100%;
+    margin: 5px 0 0;
   }
 
   .intro p {
@@ -1026,6 +1078,8 @@ div.fbbutton {
     top: 28%;
     z-index: 3;
     width: 44px;
+    min-width: 44px;
+    flex: none;
     margin: 0;
     font-size: 3rem;
     line-height: 1;
@@ -1033,11 +1087,13 @@ div.fbbutton {
   }
 
   .history-nav-prev {
-    left: 4px;
+    left: max(4px, env(safe-area-inset-left, 0px));
+    justify-content: center;
   }
 
   .history-nav-next {
-    right: 4px;
+    right: max(4px, env(safe-area-inset-right, 0px));
+    justify-content: center;
   }
 
   .history-dots {

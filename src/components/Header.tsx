@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import { publicAsset } from "../publicAsset";
 import type { NavAnchor } from "../data/nav";
 import { NAV_ITEMS } from "../data/nav";
 
@@ -24,8 +25,8 @@ export function Header({ activeAnchor, menuOpen, onToggleMenu, onNavigate, onClo
     <header id="header">
       <nav className="menu">
         <span className="mplogo">
-          <a href="#firstPage" onClick={(e) => onNavClick(e, "firstPage")}>
-            <img src="/imgs/mplogo.svg" alt="The Manhattan Project" />
+          <a href={import.meta.env.BASE_URL} onClick={(e) => onNavClick(e, "firstPage")}>
+            <img src={publicAsset("imgs/mplogo.svg")} alt="The Manhattan Project" />
           </a>
         </span>
         <a
@@ -43,7 +44,7 @@ export function Header({ activeAnchor, menuOpen, onToggleMenu, onNavigate, onClo
         <ul className={menuOpen ? "menu-open" : ""}>
           {NAV_ITEMS.map(({ anchor, label }) => (
             <li key={anchor} className={activeAnchor === anchor ? "active" : ""}>
-              <a href={`#${anchor}`} onClick={(e) => onNavClick(e, anchor)}>
+              <a href={import.meta.env.BASE_URL} onClick={(e) => onNavClick(e, anchor)}>
                 {label}
               </a>
             </li>

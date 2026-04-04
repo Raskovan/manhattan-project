@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { cleanUrlPath, mergeHistoryMp, type MpHistoryState } from "../historyState";
 import { HISTORY_SLIDES } from "../data/historySlides";
 
 const SLIDE_COUNT = HISTORY_SLIDES.length;
@@ -17,31 +18,55 @@ function parseSlideIndexFromHash(): number {
   return 0;
 }
 
+function initialSlideIndex(): number {
+  const raw = window.location.hash.replace(/^#/, "");
+  if (raw.startsWith("3rdPage")) return parseSlideIndexFromHash();
+  const sid = (window.history.state as MpHistoryState | null)?.mp?.historySlide;
+  if (sid) {
+    const byId = HISTORY_SLIDES.findIndex((s) => s.id === sid);
+    if (byId >= 0) return byId;
+  }
+  return 0;
+}
+
+function historySectionVisibleInFullpage(): boolean {
+  const fullpage = document.getElementById("fullpage");
+  const historyEl = document.getElementById("3rdPage");
+  if (!fullpage || !historyEl) return false;
+  const r = fullpage.getBoundingClientRect();
+  const h = historyEl.getBoundingClientRect();
+  return h.top < r.bottom && h.bottom > r.top;
+}
+
 export function SectionHistory() {
-  const [index, setIndex] = useState(parseSlideIndexFromHash);
+  const [index, setIndex] = useState(initialSlideIndex);
 
   const setSlide = useCallback((nextIndex: number) => {
     const next = ((nextIndex % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT;
     setIndex(next);
-    window.history.replaceState(null, "", `#3rdPage/${HISTORY_SLIDES[next].id}`);
+    window.history.replaceState(
+      mergeHistoryMp({ anchor: "3rdPage", historySlide: HISTORY_SLIDES[next].id }),
+      "",
+      cleanUrlPath()
+    );
   }, []);
 
   const goPrev = useCallback(() => setSlide(index - 1), [setSlide, index]);
   const goNext = useCallback(() => setSlide(index + 1), [setSlide, index]);
 
   useEffect(() => {
-    const syncFromHash = () => {
-      const raw = window.location.hash.replace(/^#/, "");
-      if (raw === "3rdPage" || raw.startsWith("3rdPage/")) {
-        setIndex(parseSlideIndexFromHash());
+    const syncFromHistory = () => {
+      const st = (window.history.state as MpHistoryState | null)?.mp;
+      if (!st || st.anchor !== "3rdPage") return;
+      if (st.historySlide) {
+        const byId = HISTORY_SLIDES.findIndex((s) => s.id === st.historySlide);
+        if (byId >= 0) setIndex(byId);
+      } else {
+        setIndex(0);
       }
     };
-    window.addEventListener("hashchange", syncFromHash);
-    window.addEventListener("popstate", syncFromHash);
-    return () => {
-      window.removeEventListener("hashchange", syncFromHash);
-      window.removeEventListener("popstate", syncFromHash);
-    };
+    window.addEventListener("popstate", syncFromHistory);
+    return () => window.removeEventListener("popstate", syncFromHistory);
   }, []);
 
   useEffect(() => {
@@ -56,7 +81,7 @@ export function SectionHistory() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!window.location.hash.startsWith("#3rdPage")) return;
+      if (!historySectionVisibleInFullpage()) return;
       if (e.key === "ArrowLeft") {
         e.preventDefault();
         goPrev();

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { publicAsset } from "../publicAsset";
 
 declare global {
   interface Window {
@@ -54,17 +55,17 @@ export function SectionSignup() {
         <ul id="links">
           <li>
             <a href="https://www.diamondway-buddhism.org/" target="_blank" rel="noreferrer">
-              <img src="/imgs/dwblogo.png" alt="DWB Logo" />
+              <img src={publicAsset("imgs/dwblogo.png")} alt="DWB Logo" />
             </a>
           </li>
           <li>
             <a href="http://www.lama-ole-nydahl.org/" target="_blank" rel="noreferrer">
-              <img src="/imgs/logo-ole.png" alt="Logo Ole Nydahl" />
+              <img src={publicAsset("imgs/logo-ole.png")} alt="Logo Ole Nydahl" />
             </a>
           </li>
           <li>
             <a href="http://karmapa.org" target="_blank" rel="noreferrer">
-              <img src="/imgs/logo-17th-karmapa.png" alt="Logo Karmapa" />
+              <img src={publicAsset("imgs/logo-17th-karmapa.png")} alt="Logo Karmapa" />
             </a>
           </li>
         </ul>
