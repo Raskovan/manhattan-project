@@ -3,22 +3,31 @@ export function SectionAbout() {
     <section className="section section-about" id="secondPage">
       <div className="intro">
         <div className="bodyText">
-          The methods of Diamond Way Buddhism work with the raw energy of human potential. They provide an unique opportunity to
-          incorporate authentic meditation practice in our daily lives which lead us to finding lasting happiness. Diamond Way Buddhist
-          Center NYC is planning to purchase a property and establish a permanent base in New York. It will provide a true refuge in our
-          great and busy city, where everyone will be able to work with their mind and become free, fearless, joyful, and actively
-          compassionate and thus useful to all beings. For an idealistic grassroots organization like{" "}
-          <a href="https://www.diamondway.org/" target="_blank" rel="noreferrer">
-            Diamond Way Buddhism USA
+          Diamond Way Buddhism is a living tradition — timeless in its wisdom, yet fully modern. At its heart is a simple insight: knowing
+          mind, we find lasting happiness independent of outer conditions. In the process, we become free, fearless, joyful, and genuinely
+          useful to those around us.
+          <br />
+          The Manhattan Project is our collective effort to buy a property and build a permanent home in Manhattan, where the unique methods
+          of Diamond Way Buddhism can be practiced in the middle of the busy city. It would be our gift to New York City and to the next
+          generation of practitioners who want to know mind.
+          <br />
+          Since 1972, Lama Ole and Hannah Nydahl worked tirelessly to bring Diamond Way methods to their Western students, focusing on their
+          essence and making them available to independent, critically thinking people. At the request of H.H. the 16th Karmapa, Rangjung
+          Rigpe Dorje, Lama Ole has been coming to New York since 1980, and a group of his students has grown here since the early 1990s.
+          <br />
+          Since Lama Ole's passing in May 2026, we are more determined than ever to continue the work that he and Hannah began and bring the
+          Manhattan Project to life. This effort is part of the wider growth of Diamond Way Buddhism in the U.S., alongside our{" "}
+          <a href="https://diamondway.org/nrcstupa/" target="_blank" rel="noreferrer">
+            NRC Stupa of Complete Victory
           </a>{" "}
-          buying a property in the vibrant and fast-paced New York City is a fantastic challenge. We called it The Manhattan Project to
-          emphasize the cooperation and major altruistic creative effort needed to realize our wish. Our Center is part of an{" "}
-          <a href="https://www.diamondway-buddhism.org" target="_blank" rel="noreferrer">
-            international network
-          </a>
-          , which includes major owned properties in great world cities such as London, Moscow, Hamburg, Budapest, and others. New York City
-          is the gateway to America, and The Manhattan Project will be instrumental in establishing and keeping the connection between
-          practitioners from all over the world.
+          at the Northeast Retreat Center — two projects, one shared goal: to create the conditions for practice, far into the future.
+          <br />
+          Please join us for the public program at our current{" "}
+          <a href="https://diamondway.org/ny/" target="_blank" rel="noreferrer">
+            Diamond Way Buddhist Center in New York
+          </a>{" "}
+          or <a href="mailto:manhattanproject@diamondway.org">email us</a> to find out more about Diamond Way Buddhism and all the ways you
+          can support this important project.
         </div>
       </div>
     </section>
